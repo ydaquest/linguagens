@@ -1,10 +1,4 @@
-/*
- * Disciplina: Linguagem e Técnicas de Programação
- * Atividade : Laço, Vetor e Função
- * Todos os exercícios estão em um único código-fonte; a main os executa em ordem.
- *
- * Compilar: gcc atividade.c -o atividade -lm
- */
+
 #include <stdio.h>
 #include <math.h>
 
@@ -23,16 +17,16 @@ void exercicio1(void) {
         scanf("%d", &v[i]);
     }
 
-    /* Ordem inversa: percorre o vetor do último para o primeiro */
+    /
     printf("Ordem inversa da leitura:\n");
     for (i = N - 1; i >= 0; i--)
         printf("%d ", v[i]);
     printf("\n");
 
-    /* Ordenação do maior para o menor (bubble sort decrescente) */
+    
     for (i = 0; i < N - 1; i++)
         for (j = 0; j < N - 1 - i; j++)
-            if (v[j] < v[j + 1]) {          /* troca se estiver fora de ordem */
+            if (v[j] < v[j + 1]) {          
                 aux = v[j];
                 v[j] = v[j + 1];
                 v[j + 1] = aux;
@@ -51,8 +45,8 @@ void exercicio1(void) {
 void notacaoCientifica(double x, double *A, int *n) {
     *n = 0;
     if (x > 0) {
-        while (x >= 10.0) { x /= 10.0; (*n)++; }   /* número grande: expoente sobe */
-        while (x < 1.0)   { x *= 10.0; (*n)--; }   /* número pequeno: expoente desce */
+        while (x >= 10.0) { x /= 10.0; (*n)++; }   
+        while (x < 1.0)   { x *= 10.0; (*n)--; }   
     }
     *A = x;
 }
@@ -77,7 +71,7 @@ void imprimeBinario(unsigned int n) {
 
     if (n == 0) { printf("0"); return; }
 
-    /* divisões sucessivas por 2: os restos formam os bits (de trás para frente) */
+    
     while (n > 0) {
         bits[qtd++] = n % 2;
         n /= 2;
@@ -93,7 +87,7 @@ void exercicio3(void) {
     do {
         printf("Digite n (positivo e <= 64): ");
         scanf("%d", &n);
-    } while (n <= 0 || n > 64);               /* valida a restrição do enunciado */
+    } while (n <= 0 || n > 64);               
 
     printf("%d em binario = ", n);
     imprimeBinario((unsigned int)n);
@@ -121,7 +115,7 @@ void exercicio4(void) {
 
     maior = v[0];
     for (i = 1; i < 10; i++)
-        maior = maiorAB(maior, v[i]);         /* acumula o maior até o momento */
+        maior = maiorAB(maior, v[i]);         
 
     printf("%g eh o maior\n", maior);
 }
@@ -135,8 +129,8 @@ int ehPar(int x) {
 
 int ehPrimo(int x) {
     int d;
-    if (x < 2) return 0;                      /* 0, 1 e negativos não são primos */
-    for (d = 2; d * d <= x; d++)              /* basta testar até a raiz de x */
+    if (x < 2) return 0;                      
+    for (d = 2; d * d <= x; d++)              
         if (x % d == 0) return 0;
     return 1;
 }
@@ -205,10 +199,10 @@ void exercicio7(void) {
 
     i = 0;
     while (i < N - 1) {
-        if (v[i + 1] == v[i] + 1) {           /* início de uma sequência */
+        if (v[i + 1] == v[i] + 1) {           
             ini = i;
             while (i < N - 1 && v[i + 1] == v[i] + 1)
-                i++;                          /* estende enquanto continuar consecutivo */
+                i++;                          
             printf("Sequencia consecutiva: ");
             for (; ini <= i; ini++)
                 printf("%d ", v[ini]);
